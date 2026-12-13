@@ -1,5 +1,11 @@
 fn main() {
-    let pseudo: String = String::from("SambatraRakoto");
-    let age: i32 = 21;
-    println!("Bonjour, je m'appelle {}, j'ai {} ans.", pseudo, age);
+    let mut nom1: String = String::from("Sambatra");
+
+    nom1 = String::from("Sambatra");
+
+    let nom3: &mut String = &mut nom1;
+    nom3.push_str(" Rakoto");
+
+    println!("Salut {nom3}!");
+    println!("Salut {nom1}!");
 }
