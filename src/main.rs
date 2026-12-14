@@ -1,11 +1,34 @@
 fn main() {
-    let mut nom1: String = String::from("Sambatra");
+    let age: i32 = 8;
 
-    nom1 = String::from("Sambatra");
+    //sans match
+    if age < 13{
+        println!("Enfant");
+    } else if age >= 13 && age < 18 {
+        println!("Adolescent");
+    } else if age >= 18 {
+        println!("Adulte");
+    }   
 
-    let nom3: &mut String = &mut nom1;
-    nom3.push_str(" Rakoto");
+    // avec match
+    match age {
+        0..=12 => println!("Enfant"),
+        13..=17 => println!("Adolescent"),
+        _ => println!("Adulte"),
+    }
+/*-------------------------------------------*/
+    // let text:&str = if age >= 18 {
+    //     "Adulte" // *
+    // } else {
+    //     "Enfant"// *
+    // };
+    // // *: ces 2 éléments doivent être du même type.
+    // println!("Vous êtes {text}");
 
-    println!("Salut {nom3}!");
-    println!("Salut {nom1}!");
+    // let text:&str = match age {
+    //     0..=12 => "Enfant",
+    //     13..=17 => "Adolescent",
+    //     _ => "Adulte",
+    // };
+    // println!("Vous êtes {text}");
 }
