@@ -1,34 +1,38 @@
+use std::io;
+
 fn main() {
-    let age: i32 = 8;
+// loop
+    loop{
+        println!("Entre ton mot de passe:");
+    let mut saisie: String = String::new();
+    io::stdin().read_line(&mut saisie).expect("Erreur de lecture");
 
-    //sans match
-    if age < 13{
-        println!("Enfant");
-    } else if age >= 13 && age < 18 {
-        println!("Adolescent");
-    } else if age >= 18 {
-        println!("Adulte");
-    }   
-
-    // avec match
-    match age {
-        0..=12 => println!("Enfant"),
-        13..=17 => println!("Adolescent"),
-        _ => println!("Adulte"),
+    //Verification du mot de passe
+    if saisie.trim() == "1234"{
+        println!("Mot de passe correct !");
+        break;
+    }else{
+        println!("Mot de passe incorrect !");
     }
-/*-------------------------------------------*/
-    // let text:&str = if age >= 18 {
-    //     "Adulte" // *
-    // } else {
-    //     "Enfant"// *
-    // };
-    // // *: ces 2 éléments doivent être du même type.
-    // println!("Vous êtes {text}");
+    }
+    
+    // Affichage de la table de multiplication
+// println!("Entrer la table de multiplication que tu souhaites afficher :");
+// let mut input: String = String::new();
+// io::stdin().read_line(&mut input).expect("Erreur lors de la lecture de l'entrée");
+// let table: i32 = input.trim().parse().expect("Veuillez entrer un nombre valide");
+// println!("Table de multiplication de {} :", table);
 
-    // let text:&str = match age {
-    //     0..=12 => "Enfant",
-    //     13..=17 => "Adolescent",
-    //     _ => "Adulte",
-    // };
-    // println!("Vous êtes {text}");
+// For
+// for i in 0..=10{
+//     let result = table * i;
+//     println!("{} x {} = {}", table, i, result);
+// }
+
+// boucle while
+// let mut i: i32 = 0;
+// while i <= 10 {
+//     println!("{}", i);
+//     i += 1;
+// }
 }
