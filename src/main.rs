@@ -1,38 +1,36 @@
-use std::io;
-
+// Calculateur de commande
 fn main() {
-// loop
-    loop{
-        println!("Entre ton mot de passe:");
-    let mut saisie: String = String::new();
-    io::stdin().read_line(&mut saisie).expect("Erreur de lecture");
+    let produit = "Produit A";
+    let prix_unitaire = 10.0;
+    let quantite = 5;
+    let remise = 0.1;
+    let tva = 0.2;
 
-    //Verification du mot de passe
-    if saisie.trim() == "1234"{
-        println!("Mot de passe correct !");
-        break;
-    }else{
-        println!("Mot de passe incorrect !");
-    }
-    }
-    
-    // Affichage de la table de multiplication
-// println!("Entrer la table de multiplication que tu souhaites afficher :");
-// let mut input: String = String::new();
-// io::stdin().read_line(&mut input).expect("Erreur lors de la lecture de l'entrée");
-// let table: i32 = input.trim().parse().expect("Veuillez entrer un nombre valide");
-// println!("Table de multiplication de {} :", table);
+    let total_commande = calcul_total_commande(prix_unitaire, quantite, remise, tva);
+    let brut = calcul_total_brut(prix_unitaire, quantite);
+    let remise_total = calcul_total_remise(brut, remise);
+    let tva_total = calcul_total_tva(remise_total, tva);
+    println!("Le total de la commande {} est: {}", produit, total_commande);
+    println!("Total brut: {}", brut);
+    println!("Total remise: {}", remise_total);
+    println!("Total TVA: {}", tva_total);
+}
 
-// For
-// for i in 0..=10{
-//     let result = table * i;
-//     println!("{} x {} = {}", table, i, result);
-// }
+fn calcul_total_brut(prix_unitaire: f64, quantite: u32) -> f64 {
+    prix_unitaire * quantite as f64
+}
 
-// boucle while
-// let mut i: i32 = 0;
-// while i <= 10 {
-//     println!("{}", i);
-//     i += 1;
-// }
+fn calcul_total_remise(total_brut: f64, remise: f64) -> f64 {
+    total_brut - (total_brut * remise / 100.0)
+}
+
+fn calcul_total_tva(total_remise: f64, tva: f64) -> f64 {
+    total_remise + (total_remise * tva / 100.0)
+}
+
+fn calcul_total_commande(prix_unitaire: f64, quantite: u32, remise: f64, tva: f64) -> f64 {
+    let total_brut = calcul_total_brut(prix_unitaire, quantite);
+    let total_remise = calcul_total_remise(total_brut, remise);
+    let total_tva = calcul_total_tva(total_remise, tva);
+    total_tva
 }
